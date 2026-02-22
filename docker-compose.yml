@@ -1,0 +1,18 @@
+services:
+  srsran:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: srsran
+    privileged: true
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      # Configuration files
+      - ./config:/etc/srsran:rw
+    
+    environment:
+      - TZ=Europe/Moscow
+    stdin_open: true   # equivalent to -i
+    tty: true          # equivalent to -t
+    command: bash
